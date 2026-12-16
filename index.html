@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f8f6" />
+  <title>fyndr. — Visual Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="brand" href="#" id="homeLink">fyndr<span>.</span></a>
+    <div class="nav-right"><span class="status-dot"></span><span>LOCAL SCAN</span></div>
+  </header>
+
+  <main>
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <p class="eyebrow">VISUAL SEARCH TOOL / 01</p>
+        <h1>Find the<br>details <span>that matter.</span></h1>
+        <p class="sub">Detect faces in an image locally, then explore public profiles using a name or username.</p>
+      </div>
+
+      <div class="orbit-wrap">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="social s-ig">◎</div><div class="social s-yt">▶</div>
+        <div class="social s-x">𝕏</div><div class="social s-tt">♪</div>
+        <div class="social s-in">in</div><div class="social s-fb">f</div>
+        <div class="upload-core">
+          <div class="upload-icon">↑</div>
+          <strong>Choose an image</strong>
+          <small>JPG, PNG or WEBP</small>
+          <input id="fileInput" type="file" accept="image/*" hidden>
+          <button class="primary-btn" id="uploadBtn">Upload a photo <span>↗</span></button>
+          <button class="text-btn" id="cameraBtn">or use your camera</button>
+        </div>
+      </div>
+
+      <div class="privacy-note"><span>◉</span><div><b>Private by design</b><br><small>Image analysis runs in your browser. Photos are not uploaded to a server.</small></div></div>
+      <div class="stats">
+        <div><b>01</b><small>LOCAL<br>PROCESSING</small></div>
+        <div><b>0</b><small>IMAGE<br>UPLOADS</small></div>
+        <div><b>∞</b><small>PUBLIC<br>SEARCH LINKS</small></div>
+      </div>
+    </section>
+
+    <section class="screen" id="scanScreen">
+      <div class="scan-heading">
+        <p class="eyebrow">BIOMETRIC ANALYSIS</p>
+        <h2 id="scanStatus">Preparing image...</h2>
+        <p class="muted">Face detection runs locally on this device.</p>
+      </div>
+      <div class="scan-stage">
+        <div class="scan-frame">
+          <img id="previewImage" alt="Selected image preview">
+          <div class="scan-line"></div>
+          <div class="scan-corners"><i></i><i></i><i></i><i></i></div>
+          <canvas id="overlay"></canvas>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div><small>FACES</small><b id="faceCount">—</b></div>
+        <div><small>DETECTOR</small><b id="detectorState">WAIT</b></div>
+        <div><small>STATUS</small><b id="scanPercent">0%</b></div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </div>
+      <p class="scan-foot">This tool detects face regions only. It does not identify a person.</p>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="result-top">
+        <p class="eyebrow">ANALYSIS COMPLETE / 02</p>
+        <h1>Image <span>checked.</span></h1>
+        <p class="sub" id="resultSummary">Face detection results will appear here.</p>
+      </div>
+      <div class="result-preview"><img id="resultImage" alt="Analyzed image"><div class="result-tag"><span class="status-dot"></span> LOCAL ANALYSIS</div></div>
+      <div class="result-count"><span>DETECTED FACES</span><b id="resultFaces">0</b></div>
+      <div class="search-panel">
+        <p class="eyebrow">PUBLIC PROFILE SEARCH</p>
+        <h2>Search by name.</h2>
+        <p class="muted">Enter a name or username yourself. These links search public pages; they do not match faces to identities.</p>
+        <div class="search-row"><input id="nameInput" type="text" placeholder="Name or username..." maxlength="80"><button id="searchBtn" class="primary-btn">Search ↗</button></div>
+        <div class="platform-grid" id="platformLinks">
+          <a class="platform" data-platform="instagram" target="_blank" rel="noopener"><span class="platform-icon ig">◎</span><span>Instagram</span><b>↗</b></a>
+          <a class="platform" data-platform="tiktok" target="_blank" rel="noopener"><span class="platform-icon tt">♪</span><span>TikTok</span><b>↗</b></a>
+          <a class="platform" data-platform="youtube" target="_blank" rel="noopener"><span class="platform-icon yt">▶</span><span>YouTube</span><b>↗</b></a>
+          <a class="platform" data-platform="x" target="_blank" rel="noopener"><span class="platform-icon xx">𝕏</span><span>X</span><b>↗</b></a>
+        </div>
+      </div>
+      <button class="secondary-btn" id="newScanBtn">＋ Scan another image</button>
+    </section>
+  </main>
+
+  <footer><span>fyndr. © 2026</span><span>BUILT FOR THE CURIOUS.</span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
